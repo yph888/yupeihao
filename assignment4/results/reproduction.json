@@ -1,0 +1,323 @@
+{
+  "rows": [
+    {
+      "key": "cleveland/cls/KNN (k=5)",
+      "metric": "accuracy",
+      "baseline": 0.821803,
+      "mine": 0.8218032786885245,
+      "diff": 2.7868852459089766e-07
+    },
+    {
+      "key": "cleveland/cls/KNN (k=5)",
+      "metric": "precision",
+      "baseline": 0.824888,
+      "mine": 0.8248884959229787,
+      "diff": 4.959229787937502e-07
+    },
+    {
+      "key": "cleveland/cls/KNN (k=5)",
+      "metric": "recall",
+      "baseline": 0.777249,
+      "mine": 0.7772486772486772,
+      "diff": -3.227513227788137e-07
+    },
+    {
+      "key": "cleveland/cls/KNN (k=5)",
+      "metric": "f1",
+      "baseline": 0.799504,
+      "mine": 0.7995035219662826,
+      "diff": -4.780337173881932e-07
+    },
+    {
+      "key": "cleveland/cls/KNN (k=5)",
+      "metric": "auc",
+      "baseline": 0.881985,
+      "mine": 0.8819854046416546,
+      "diff": 4.046416546277243e-07
+    },
+    {
+      "key": "cleveland/cls/Naive Bayes",
+      "metric": "accuracy",
+      "baseline": 0.854645,
+      "mine": 0.8546448087431694,
+      "diff": -1.912568305950657e-07
+    },
+    {
+      "key": "cleveland/cls/Naive Bayes",
+      "metric": "precision",
+      "baseline": 0.863163,
+      "mine": 0.8631625853739797,
+      "diff": -4.146260202952945e-07
+    },
+    {
+      "key": "cleveland/cls/Naive Bayes",
+      "metric": "recall",
+      "baseline": 0.820106,
+      "mine": 0.8201058201058201,
+      "diff": -1.7989417988584222e-07
+    },
+    {
+      "key": "cleveland/cls/Naive Bayes",
+      "metric": "f1",
+      "baseline": 0.838457,
+      "mine": 0.8384574970952678,
+      "diff": 4.970952678373664e-07
+    },
+    {
+      "key": "cleveland/cls/Naive Bayes",
+      "metric": "auc",
+      "baseline": 0.902211,
+      "mine": 0.9022105980439313,
+      "diff": -4.019560686518986e-07
+    },
+    {
+      "key": "cleveland/cls/Logistic Regression",
+      "metric": "accuracy",
+      "baseline": 0.831585,
+      "mine": 0.831584699453552,
+      "diff": -3.0054644806210007e-07
+    },
+    {
+      "key": "cleveland/cls/Logistic Regression",
+      "metric": "precision",
+      "baseline": 0.830438,
+      "mine": 0.8304375589982786,
+      "diff": -4.410017213629658e-07
+    },
+    {
+      "key": "cleveland/cls/Logistic Regression",
+      "metric": "recall",
+      "baseline": 0.798413,
+      "mine": 0.7984126984126985,
+      "diff": -3.015873015765891e-07
+    },
+    {
+      "key": "cleveland/cls/Logistic Regression",
+      "metric": "f1",
+      "baseline": 0.812617,
+      "mine": 0.8126165681583638,
+      "diff": -4.318416362281141e-07
+    },
+    {
+      "key": "cleveland/cls/Logistic Regression",
+      "metric": "auc",
+      "baseline": 0.911631,
+      "mine": 0.9116306918390251,
+      "diff": -3.081609748489811e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (linear)",
+      "metric": "accuracy",
+      "baseline": 0.834863,
+      "mine": 0.8348633879781421,
+      "diff": 3.87978142057932e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (linear)",
+      "metric": "precision",
+      "baseline": 0.836711,
+      "mine": 0.8367112597547379,
+      "diff": 2.597547379412646e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (linear)",
+      "metric": "recall",
+      "baseline": 0.798413,
+      "mine": 0.7984126984126985,
+      "diff": -3.015873015765891e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (linear)",
+      "metric": "f1",
+      "baseline": 0.815262,
+      "mine": 0.8152620184263186,
+      "diff": 1.842631858206545e-08
+    },
+    {
+      "key": "cleveland/cls/SVM (linear)",
+      "metric": "auc",
+      "baseline": 0.910463,
+      "mine": 0.9104630130671797,
+      "diff": 1.3067179671644169e-08
+    },
+    {
+      "key": "cleveland/cls/SVM (RBF)",
+      "metric": "accuracy",
+      "baseline": 0.838087,
+      "mine": 0.838087431693989,
+      "diff": 4.3169398900033684e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (RBF)",
+      "metric": "precision",
+      "baseline": 0.852606,
+      "mine": 0.8526061346061345,
+      "diff": 1.3460613457194626e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (RBF)",
+      "metric": "recall",
+      "baseline": 0.783862,
+      "mine": 0.7838624338624338,
+      "diff": 4.3386243386844825e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (RBF)",
+      "metric": "f1",
+      "baseline": 0.815278,
+      "mine": 0.8152781181083067,
+      "diff": 1.1810830680136775e-07
+    },
+    {
+      "key": "cleveland/cls/SVM (RBF)",
+      "metric": "auc",
+      "baseline": 0.897508,
+      "mine": 0.8975075657367324,
+      "diff": -4.342632675680136e-07
+    },
+    {
+      "key": "cleveland/cls/Decision Tree (d=3)",
+      "metric": "accuracy",
+      "baseline": 0.778634,
+      "mine": 0.7786338797814208,
+      "diff": -1.2021857920263557e-07
+    },
+    {
+      "key": "cleveland/cls/Decision Tree (d=3)",
+      "metric": "precision",
+      "baseline": 0.766305,
+      "mine": 0.7663052896923864,
+      "diff": 2.896923864126322e-07
+    },
+    {
+      "key": "cleveland/cls/Decision Tree (d=3)",
+      "metric": "recall",
+      "baseline": 0.74709,
+      "mine": 0.747089947089947,
+      "diff": -5.291005300556151e-08
+    },
+    {
+      "key": "cleveland/cls/Decision Tree (d=3)",
+      "metric": "f1",
+      "baseline": 0.755238,
+      "mine": 0.7552383689224111,
+      "diff": 3.6892241117580937e-07
+    },
+    {
+      "key": "cleveland/cls/Decision Tree (d=3)",
+      "metric": "auc",
+      "baseline": 0.809088,
+      "mine": 0.8090882786195287,
+      "diff": 2.786195286708093e-07
+    },
+    {
+      "key": "cleveland/reg/Linear Regression",
+      "metric": "r2",
+      "baseline": 0.522537,
+      "mine": 0.5225373306510199,
+      "diff": 3.306510198974877e-07
+    },
+    {
+      "key": "cleveland/reg/Linear Regression",
+      "metric": "mae",
+      "baseline": 0.634911,
+      "mine": 0.6349111664054184,
+      "diff": 1.664054184447039e-07
+    },
+    {
+      "key": "cleveland/reg/Linear Regression",
+      "metric": "rmse",
+      "baseline": 0.842442,
+      "mine": 0.8424415618018549,
+      "diff": -4.381981451029304e-07
+    },
+    {
+      "key": "cleveland/reg/Ridge (alpha=1)",
+      "metric": "r2",
+      "baseline": 0.52276,
+      "mine": 0.5227595045884326,
+      "diff": -4.954115674360438e-07
+    },
+    {
+      "key": "cleveland/reg/Ridge (alpha=1)",
+      "metric": "mae",
+      "baseline": 0.634785,
+      "mine": 0.6347853335549031,
+      "diff": 3.335549030314411e-07
+    },
+    {
+      "key": "cleveland/reg/Ridge (alpha=1)",
+      "metric": "rmse",
+      "baseline": 0.842275,
+      "mine": 0.8422752878743118,
+      "diff": 2.878743118328586e-07
+    },
+    {
+      "key": "cleveland/reg/Lasso (alpha=0.01)",
+      "metric": "r2",
+      "baseline": 0.525461,
+      "mine": 0.5254612968626401,
+      "diff": 2.9686264013673025e-07
+    },
+    {
+      "key": "cleveland/reg/Lasso (alpha=0.01)",
+      "metric": "mae",
+      "baseline": 0.632992,
+      "mine": 0.6329915969374864,
+      "diff": -4.0306251358757095e-07
+    },
+    {
+      "key": "cleveland/reg/Lasso (alpha=0.01)",
+      "metric": "rmse",
+      "baseline": 0.840237,
+      "mine": 0.8402373512170647,
+      "diff": 3.5121706465357505e-07
+    },
+    {
+      "key": "cleveland/reg/SVR (RBF, C=1)",
+      "metric": "r2",
+      "baseline": 0.43059,
+      "mine": 0.43059009566601797,
+      "diff": 9.56660179962654e-08
+    },
+    {
+      "key": "cleveland/reg/SVR (RBF, C=1)",
+      "metric": "mae",
+      "baseline": 0.65973,
+      "mine": 0.6597296740834124,
+      "diff": -3.2591658760683373e-07
+    },
+    {
+      "key": "cleveland/reg/SVR (RBF, C=1)",
+      "metric": "rmse",
+      "baseline": 0.913401,
+      "mine": 0.9134014588715704,
+      "diff": 4.5887157040791493e-07
+    },
+    {
+      "key": "cleveland/reg/Regression Tree (d=3)",
+      "metric": "r2",
+      "baseline": 0.29215,
+      "mine": 0.29214984150673684,
+      "diff": -1.584932631804037e-07
+    },
+    {
+      "key": "cleveland/reg/Regression Tree (d=3)",
+      "metric": "mae",
+      "baseline": 0.712077,
+      "mine": 0.7120768606644721,
+      "diff": -1.3933552789335835e-07
+    },
+    {
+      "key": "cleveland/reg/Regression Tree (d=3)",
+      "metric": "rmse",
+      "baseline": 1.013903,
+      "mine": 1.0139033598598985,
+      "diff": 3.598598985465884e-07
+    }
+  ],
+  "max_abs_diff": 4.970952678373664e-07,
+  "tol": 0.01,
+  "n_items": 45,
+  "passed": true
+}
