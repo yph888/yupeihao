@@ -1,0 +1,90 @@
+{
+  "mean_grid_pearson": 0.09779972871815634,
+  "mean_cnn_center_energy": 0.6392116058355102,
+  "mean_vit_center_energy": 0.5725838313954226,
+  "mean_cnn_adjacent": 0.6308758914473364,
+  "mean_vit_adjacent": 0.3840736485681408,
+  "selfcheck": {
+    "probe_index": 7,
+    "probe_pred": 4,
+    "relu_vs_expected_max_abs_diff": 0.0,
+    "normalised_vs_expected_max_abs_diff": 0.0,
+    "raw_min": -0.004818353336304426,
+    "raw_max": 0.06431654840707779,
+    "negative_fraction_before_relu": 0.02040816326530612,
+    "zero_model_input_raw_spatial_std": 0.01541091789203938,
+    "zero_model_input_raw_minmax": [
+      -0.09524229168891907,
+      -0.044905003160238266
+    ],
+    "zero_model_input_raw_spatial_cv": 0.20885770114989075,
+    "zero_model_input_interior_std": 0.004849882781042874,
+    "zero_model_input_reference_grid": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "zero_model_input_relu_max": 0.0,
+    "zero_model_input_relu_std": 0.0
+  }
+}

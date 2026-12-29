@@ -1,0 +1,51 @@
+{
+  "indices": [
+    5,
+    8,
+    7,
+    15,
+    2,
+    3
+  ],
+  "examples": [
+    {
+      "index": 5,
+      "pearson_grid": 0.7807193644734439,
+      "normal_adjacent_corr": 0.4885646739020352,
+      "poszero_adjacent_corr": 0.34148357272445157
+    },
+    {
+      "index": 8,
+      "pearson_grid": 0.8643834203487183,
+      "normal_adjacent_corr": 0.4280319748405581,
+      "poszero_adjacent_corr": 0.27962604329994933
+    },
+    {
+      "index": 7,
+      "pearson_grid": 0.5221030745721348,
+      "normal_adjacent_corr": 0.4462270152601136,
+      "poszero_adjacent_corr": 0.28527784621236146
+    },
+    {
+      "index": 15,
+      "pearson_grid": 0.5419535356579644,
+      "normal_adjacent_corr": 0.23433397359867117,
+      "poszero_adjacent_corr": 0.1664884154241378
+    },
+    {
+      "index": 2,
+      "pearson_grid": 0.5015989910203482,
+      "normal_adjacent_corr": 0.3813335521800267,
+      "poszero_adjacent_corr": 0.19607667151523306
+    },
+    {
+      "index": 3,
+      "pearson_grid": 0.5195514277081585,
+      "normal_adjacent_corr": 0.32595070162743983,
+      "poszero_adjacent_corr": 0.11340911678954567
+    }
+  ],
+  "mean_pearson_grid": 0.6217183022967947,
+  "mean_normal_adjacent_corr": 0.3840736485681408,
+  "mean_poszero_adjacent_corr": 0.23039361099427982
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "fraction": 0.1,
+    "subset_size": 700,
+    "model": "mlp",
+    "macro_f1": 0.3314916033617963,
+    "acc": 0.714214463840399,
+    "bacc": 0.31537402289817457,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.1,
+    "subset_size": 700,
+    "model": "cnn",
+    "macro_f1": 0.36010434300162963,
+    "acc": 0.7201995012468828,
+    "bacc": 0.36501600366808934,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.1,
+    "subset_size": 700,
+    "model": "vit",
+    "macro_f1": 0.3228538157242559,
+    "acc": 0.7057356608478803,
+    "bacc": 0.3062743208500585,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.25,
+    "subset_size": 1751,
+    "model": "mlp",
+    "macro_f1": 0.4094422355704151,
+    "acc": 0.7356608478802993,
+    "bacc": 0.3808680323183613,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.25,
+    "subset_size": 1751,
+    "model": "cnn",
+    "macro_f1": 0.4694398287414094,
+    "acc": 0.7496259351620947,
+    "bacc": 0.46224049547308793,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.25,
+    "subset_size": 1751,
+    "model": "vit",
+    "macro_f1": 0.4590494407747146,
+    "acc": 0.7326683291770574,
+    "bacc": 0.4449822254051873,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.5,
+    "subset_size": 3503,
+    "model": "mlp",
+    "macro_f1": 0.44324494655266317,
+    "acc": 0.742643391521197,
+    "bacc": 0.40997820813135927,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.5,
+    "subset_size": 3503,
+    "model": "cnn",
+    "macro_f1": 0.575869644046131,
+    "acc": 0.771571072319202,
+    "bacc": 0.5514877529540713,
+    "source": "trained"
+  },
+  {
+    "fraction": 0.5,
+    "subset_size": 3503,
+    "model": "vit",
+    "macro_f1": 0.5484847842622117,
+    "acc": 0.774064837905237,
+    "bacc": 0.540021587169426,
+    "source": "trained"
+  },
+  {
+    "fraction": 1.0,
+    "subset_size": 7007,
+    "model": "mlp",
+    "macro_f1": 0.4728934850907555,
+    "acc": 0.7501246882793018,
+    "bacc": 0.4283884080094253,
+    "source": "full seed-0 run (reuse)"
+  },
+  {
+    "fraction": 1.0,
+    "subset_size": 7007,
+    "model": "cnn",
+    "macro_f1": 0.5481520040900781,
+    "acc": 0.7690773067331671,
+    "bacc": 0.5372756653556706,
+    "source": "full seed-0 run (reuse)"
+  },
+  {
+    "fraction": 1.0,
+    "subset_size": 7007,
+    "model": "vit",
+    "macro_f1": 0.5486644949436407,
+    "acc": 0.7760598503740649,
+    "bacc": 0.5326215470532737,
+    "source": "full seed-0 run (reuse)"
+  }
+]

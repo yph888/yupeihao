@@ -1,0 +1,45 @@
+{
+  "purpose": "Verify that the spawn-free reference worker emulator consumes augmentation RNG exactly like torch DataLoader(num_workers=4).",
+  "device": "cpu for data loading",
+  "literal_reference_seconds": 93.54,
+  "emulated_seconds": 1.02,
+  "subset": {
+    "train_images_used": 1024,
+    "batch_size": 128,
+    "batches_per_worker": 2,
+    "epochs": 1,
+    "reference_sha256": "d1030dfe18fa5aff9be0b1dc7a4ea769c78b36bd06cbabee6aded668d5a0b7e6",
+    "emulated_sha256": "d1030dfe18fa5aff9be0b1dc7a4ea769c78b36bd06cbabee6aded668d5a0b7e6",
+    "equal": true
+  },
+  "two_epoch_check_train512": [
+    {
+      "epoch": 1,
+      "split": "train",
+      "reference_sha256": "0a04e3817fbc836054f2caf534bd39b922d70c7c5f1193b536986bfb0ea0e9d5",
+      "emulated_sha256": "0a04e3817fbc836054f2caf534bd39b922d70c7c5f1193b536986bfb0ea0e9d5",
+      "equal": true
+    },
+    {
+      "epoch": 1,
+      "split": "val",
+      "reference_sha256": "341cc2eef9d16034ccbea2751de59299185125a4ca82af3e0aad592b93d699ef",
+      "emulated_sha256": "341cc2eef9d16034ccbea2751de59299185125a4ca82af3e0aad592b93d699ef",
+      "equal": true
+    },
+    {
+      "epoch": 2,
+      "split": "train",
+      "reference_sha256": "d028c5e6200b8b5747cbe6dd9bf4dcd979a38f884937291d20e8085cf1022db7",
+      "emulated_sha256": "d028c5e6200b8b5747cbe6dd9bf4dcd979a38f884937291d20e8085cf1022db7",
+      "equal": true
+    },
+    {
+      "epoch": 2,
+      "split": "val",
+      "reference_sha256": "341cc2eef9d16034ccbea2751de59299185125a4ca82af3e0aad592b93d699ef",
+      "emulated_sha256": "341cc2eef9d16034ccbea2751de59299185125a4ca82af3e0aad592b93d699ef",
+      "equal": true
+    }
+  ]
+}

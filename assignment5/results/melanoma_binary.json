@@ -1,0 +1,65 @@
+[
+  {
+    "model": "mlp",
+    "seed": 0,
+    "threshold": 0.5,
+    "sensitivity": 0.14798206278026907,
+    "specificity": 0.9854096520763187
+  },
+  {
+    "model": "mlp",
+    "seed": 1,
+    "threshold": 0.5,
+    "sensitivity": 0.14349775784753363,
+    "specificity": 0.9865319865319865
+  },
+  {
+    "model": "mlp",
+    "seed": 2,
+    "threshold": 0.5,
+    "sensitivity": 0.15695067264573992,
+    "specificity": 0.9859708193041526
+  },
+  {
+    "model": "cnn",
+    "seed": 0,
+    "threshold": 0.5,
+    "sensitivity": 0.32286995515695066,
+    "specificity": 0.9758698092031426
+  },
+  {
+    "model": "cnn",
+    "seed": 1,
+    "threshold": 0.5,
+    "sensitivity": 0.336322869955157,
+    "specificity": 0.9691358024691358
+  },
+  {
+    "model": "cnn",
+    "seed": 2,
+    "threshold": 0.5,
+    "sensitivity": 0.33183856502242154,
+    "specificity": 0.9758698092031426
+  },
+  {
+    "model": "vit",
+    "seed": 0,
+    "threshold": 0.5,
+    "sensitivity": 0.35874439461883406,
+    "specificity": 0.9725028058361391
+  },
+  {
+    "model": "vit",
+    "seed": 1,
+    "threshold": 0.5,
+    "sensitivity": 0.3542600896860987,
+    "specificity": 0.9736251402918069
+  },
+  {
+    "model": "vit",
+    "seed": 2,
+    "threshold": 0.5,
+    "sensitivity": 0.3004484304932735,
+    "specificity": 0.9803591470258137
+  }
+]

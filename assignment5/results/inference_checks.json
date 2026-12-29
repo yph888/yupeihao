@@ -1,0 +1,44 @@
+{
+  "device": "cuda",
+  "checks": [
+    {
+      "model": "mlp",
+      "seed": 0,
+      "batch_size_a": 64,
+      "batch_size_b": 256,
+      "max_abs_probability_difference": 0.0,
+      "same_size_md5_identical": true,
+      "md5_batch64": "4577514f7bbe2d18c4d4c62ae9b2afca",
+      "md5_batch256": "4577514f7bbe2d18c4d4c62ae9b2afca",
+      "probability_sum_max_error": 4.440892098500626e-16,
+      "batch_invariance_lt_1e-6": true,
+      "row_sum_error_lt_1e-5": true
+    },
+    {
+      "model": "cnn",
+      "seed": 0,
+      "batch_size_a": 64,
+      "batch_size_b": 256,
+      "max_abs_probability_difference": 0.0,
+      "same_size_md5_identical": true,
+      "md5_batch64": "c1aae7fdf35f3a59c170e9820c4e1d9d",
+      "md5_batch256": "c1aae7fdf35f3a59c170e9820c4e1d9d",
+      "probability_sum_max_error": 4.440892098500626e-16,
+      "batch_invariance_lt_1e-6": true,
+      "row_sum_error_lt_1e-5": true
+    },
+    {
+      "model": "vit",
+      "seed": 0,
+      "batch_size_a": 64,
+      "batch_size_b": 256,
+      "max_abs_probability_difference": 0.0,
+      "same_size_md5_identical": true,
+      "md5_batch64": "789f2ebd55b54ddc543a6ad2048dd50d",
+      "md5_batch256": "789f2ebd55b54ddc543a6ad2048dd50d",
+      "probability_sum_max_error": 4.440892098500626e-16,
+      "batch_invariance_lt_1e-6": true,
+      "row_sum_error_lt_1e-5": true
+    }
+  ]
+}

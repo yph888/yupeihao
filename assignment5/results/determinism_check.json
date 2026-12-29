@@ -1,0 +1,17 @@
+{
+  "model": "mlp",
+  "seed": 0,
+  "check": "repeat run from scratch, standalone on the same device",
+  "original": {
+    "macro_f1": 0.4728934850907555,
+    "accuracy": 0.7501246882793018,
+    "seconds": 513.1
+  },
+  "repeat": {
+    "macro_f1": 0.4728934850907555,
+    "accuracy": 0.7501246882793018,
+    "seconds": 306.3
+  },
+  "bitwise_metrics_on_reported_precision": true,
+  "notes": "Original run shared the GPU with four concurrent jobs; the repeat ran standalone. Times differ, metrics did not."
+}

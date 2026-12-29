@@ -1,0 +1,12 @@
+# Course data and generated training artifacts must not be submitted.
+assignment5-data/
+dermamnist_28.npz
+runs/
+**/log.csv
+log.csv
+
+# Local environment / caches.
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
