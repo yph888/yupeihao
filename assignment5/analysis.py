@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate tables and summary figures from measured artifacts."""
+"""Regenerate tables and summary figures from measured artifacts.
+
+Reproduction verdicts follow the 2026-12-27 errata:
+``|delta macro-F1| <= 0.03`` and ``|delta accuracy| <= 0.015``.
+"""
 from __future__ import annotations
 
 import csv
@@ -20,6 +24,9 @@ MODELS = ["mlp", "cnn", "vit"]
 SEEDS = [0, 1, 2]
 METRICS = ["acc", "bacc", "macro_f1", "auc_ovr", "auc_mel", "ece"]
 MODEL_LABEL = {"mlp": "MLP", "cnn": "CNN", "vit": "ViT"}
+MACRO_F1_TOL = 0.03
+ACC_TOL = 0.015
+LEGACY_MACRO_F1_TOL = 0.015
 
 
 def mean_std(values: Iterable[float], digits: int = 3) -> str:
@@ -102,6 +109,8 @@ def generate_tables(arrays: dict, results: dict, runs_dir="runs", preds_dir="pre
     # reproduction checks
     if ref:
         checks = []
+        legacy_checks = []
+        check_rows = []
         for model in MODELS:
             rows = []
             for s in SEEDS:
@@ -109,8 +118,22 @@ def generate_tables(arrays: dict, results: dict, runs_dir="runs", preds_dir="pre
                 rr = ref[model]["seeds"][str(s)]
                 d_f1 = ours["macro_f1"] - rr["macro_f1"]
                 d_acc = ours["acc"] - rr["acc"]
-                ok = abs(d_f1) <= 0.015 and abs(d_acc) <= 0.015
+                ok = abs(d_f1) <= MACRO_F1_TOL and abs(d_acc) <= ACC_TOL
+                legacy_ok = abs(d_f1) <= LEGACY_MACRO_F1_TOL and abs(d_acc) <= ACC_TOL
                 checks.append(ok)
+                legacy_checks.append(legacy_ok)
+                check_rows.append({
+                    "model": model,
+                    "seed": s,
+                    "macro_f1_ours": ours["macro_f1"],
+                    "macro_f1_reference": rr["macro_f1"],
+                    "delta_macro_f1": d_f1,
+                    "accuracy_ours": ours["acc"],
+                    "accuracy_reference": rr["acc"],
+                    "delta_accuracy": d_acc,
+                    "passes_corrected_tolerance": bool(ok),
+                    "passes_legacy_tolerance": bool(legacy_ok),
+                })
                 rows.append([s, f"{ours['macro_f1']:.4f}", f"{rr['macro_f1']:.4f}",
                              f"{d_f1:+.4f}", f"{ours['acc']:.4f}", f"{rr['acc']:.4f}",
                              f"{d_acc:+.4f}", "PASS" if ok else "FAIL"])
@@ -118,9 +141,34 @@ def generate_tables(arrays: dict, results: dict, runs_dir="runs", preds_dir="pre
                 ["seed", "macro-F1 本文", "参考", "差值", "accuracy 本文", "参考", "差值", "判定"],
                 rows
             ), encoding="utf-8")
+        max_abs_f1 = max(abs(row["delta_macro_f1"]) for row in check_rows)
+        max_abs_acc = max(abs(row["delta_accuracy"]) for row in check_rows)
         (tables_dir / "reproduction_summary.md").write_text(
             f"{sum(checks)}/{len(checks)} 项（模型×种子）同时满足 "
-            "`|Δmacro-F1| ≤ 0.015` 与 `|Δaccuracy| ≤ 0.015`。\n", encoding="utf-8")
+            "`|Δmacro-F1| ≤ 0.03` 与 `|Δaccuracy| ≤ 0.015`（2026-12-27 勘误口径）；"
+            f"最大绝对差分别为 {max_abs_f1:.4f} 与 {max_abs_acc:.4f}。"
+            f"按旧容差 0.015/0.015 为 {sum(legacy_checks)}/{len(legacy_checks)}；"
+            "本次仅按新口径改判，未重训或改动模型输出。\n", encoding="utf-8")
+        repro = {
+            "source": "Assignment 5 勘误与复现说明（2026-12-27）",
+            "criteria": {
+                "abs_delta_macro_f1_max": MACRO_F1_TOL,
+                "abs_delta_accuracy_max": ACC_TOL,
+            },
+            "passed": int(sum(checks)),
+            "total": len(checks),
+            "max_abs_delta_macro_f1": max_abs_f1,
+            "max_abs_delta_accuracy": max_abs_acc,
+            "legacy_criteria": {
+                "abs_delta_macro_f1_max": LEGACY_MACRO_F1_TOL,
+                "abs_delta_accuracy_max": ACC_TOL,
+            },
+            "legacy_passed": int(sum(legacy_checks)),
+            "note": "按勘误仅改判，未重训或改动模型输出。",
+            "rows": check_rows,
+        }
+        with open(Path(results_dir) / "reproduction_check.json", "w", encoding="utf-8") as f:
+            json.dump(repro, f, indent=2, ensure_ascii=False)
     else:
         (tables_dir / "reproduction_summary.md").write_text(
             "未找到参考分数文件，无法生成核对表。\n", encoding="utf-8")
@@ -538,6 +586,8 @@ def generate_report_assets(arrays: dict, results: dict, runs_dir="runs", preds_d
                for k in METRICS},
             "per_class_recall_mean": [float(np.mean([results[model][s]["per_class_recall"][i]
                                                      for s in SEEDS])) for i in range(7)],
+            "per_class_f1_mean": [float(np.mean([results[model][s]["per_class_f1"][i]
+                                                for s in SEEDS])) for i in range(7)],
         }
     with open(Path(results_dir) / "main_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

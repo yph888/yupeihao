@@ -2,9 +2,9 @@
 """Shared metric definitions for training, inference and analysis.
 
 Note: the course's reference ``baselines.py`` stores per-class F1 under the key
-``per_class_recall`` (line 214 of the supplied file).  This project follows the
-handout's metric definition instead and reports true per-class recall, while
-also keeping per-class F1 separately.
+``per_class_recall`` (line 214 of the supplied file).  The 2026-12-27 errata
+confirms that the handout's old table was per-class F1 as well.  This project
+reports true per-class recall and keeps per-class F1 separately.
 """
 from __future__ import annotations
 

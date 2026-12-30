@@ -1,6 +1,8 @@
 # 从卷积到注意力：皮肤镜图像的七分类、训练复现与热图归因
 
-> 课程：BME1322 人工智能｜作业：Assignment 5｜完成日期：2026-12-29
+> 课程：BME1322 人工智能｜作业：Assignment 5｜完成日期：2026-12-29｜勘误复核：2026-12-30
+>
+> 本版按助教《Assignment 5 勘误与复现说明》（2026-12-27）复核：复现判定改用 `|Δmacro-F1| ≤ 0.03`、`|Δaccuracy| ≤ 0.015`；逐类 F1 与逐类召回分开标注。按勘误无需重训，模型输出与主结果均未改动。
 >
 > 代码目录：`assignment5/`。本报告中的所有数值、图和表均由本目录代码在本机实测生成；`main.py --stage all` 可重新生成全部实验与报告资产。
 
@@ -10,7 +12,7 @@
 2. **七分类更强不等于黑色素瘤检出更好。** CNN 的 macro-F1 高于 ViT（0.575 vs 0.556），但 ViT 的 melanoma AUC（0.891 vs 0.886）和固定阈值 0.5 下的敏感度（0.338 vs 0.330）反而更高。MLP 的 mel 敏感度只有 0.149。
 3. **三个模型都整体“自信不足”，温度缩放能改善校准但不能提升判别力。** 平均置信度减 accuracy 分别为 −0.072、−0.070、−0.057，拟合出的温度均小于 1（均值 0.735、0.743、0.791）。ECE 均值从 0.074/0.074/0.062 降到 0.039/0.036/0.040；Brier 只小幅下降。
 4. **热图只给出“有限、混合”的证据。** 6 张共享样本中，3 张 CNN 与 ViT 的热区都能落到病灶主体（但其中 1 张两者都预测错误），2 张只有 ViT 的中心热区较贴合，1 张两者都不贴合。最高响应不等于正确，也不等于模型只利用了病灶。
-5. **复现协议可重复，但并非每条逐种子数值都落在 ±0.015 内。** accuracy 的 9/9 个模型×种子全部通过，macro-F1 为 5/9；四个超差行的差值在 0.016–0.023 之间，三个模型的 3 种子均值与参考均值的差均 ≤0.010。相同代码、同一种子重跑 MLP seed 0 得到完全相同的 macro-F1/accuracy；本报告没有用测试集调参来“凑”参考数字（见第 3 节）。
+5. **复现协议可重复，按勘误口径全部通过。** 按助教 2026-12-27 更正后的容差（`|Δmacro-F1| ≤ 0.03`、`|Δaccuracy| ≤ 0.015`），accuracy 与 macro-F1 均为 9/9 个模型×种子通过；最大绝对差分别为 0.0089 和 0.0226。按旧容差 0.015/0.015 为 5/9（4 行 macro-F1 的绝对差为 0.017–0.023）。相同代码、同一种子重跑 MLP seed 0 得到完全相同的 macro-F1/accuracy；本报告保留旧阈值下的审计记录，没有用测试集调参来“凑”参考数字（见第 3 节）。
 
 ---
 
@@ -158,13 +160,13 @@ mean = (0.7631, 0.5381, 0.5614),  std = (0.1366, 0.1543, 0.1692)
 
 ### 3.1 参考与本文数值
 
-三张表的三行分别为 seed 0/1/2；“判定”要求 `|Δmacro-F1| ≤ 0.015` 且 `|Δaccuracy| ≤ 0.015`。
+三张表的三行分别为 seed 0/1/2；“判定”按助教 2026-12-27 勘误同时要求 `|Δmacro-F1| ≤ 0.03` 且 `|Δaccuracy| ≤ 0.015`。按旧容差 0.015/0.015 时只有 5/9 行通过；新旧判定均保留在 `results/reproduction_check.json`。
 
 **MLP**
 
 | seed | macro-F1 本文 | 参考 | 差值 | accuracy 本文 | 参考 | 差值 | 判定 |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 0 | 0.4729 | 0.4503 | +0.0226 | 0.7501 | 0.7496 | +0.0005 | FAIL |
+| 0 | 0.4729 | 0.4503 | +0.0226 | 0.7501 | 0.7496 | +0.0005 | PASS |
 | 1 | 0.4463 | 0.4344 | +0.0119 | 0.7436 | 0.7436 | +0.0000 | PASS |
 | 2 | 0.4555 | 0.4615 | −0.0060 | 0.7516 | 0.7476 | +0.0040 | PASS |
 
@@ -173,8 +175,8 @@ mean = (0.7631, 0.5381, 0.5614),  std = (0.1366, 0.1543, 0.1692)
 | seed | macro-F1 本文 | 参考 | 差值 | accuracy 本文 | 参考 | 差值 | 判定 |
 |---:|---:|---:|---:|---:|---:|---:|---|
 | 0 | 0.5482 | 0.5497 | −0.0015 | 0.7691 | 0.7656 | +0.0035 | PASS |
-| 1 | 0.6063 | 0.5891 | +0.0172 | 0.7815 | 0.7781 | +0.0034 | FAIL |
-| 2 | 0.5706 | 0.5885 | −0.0179 | 0.7771 | 0.7825 | −0.0054 | FAIL |
+| 1 | 0.6063 | 0.5891 | +0.0172 | 0.7815 | 0.7781 | +0.0034 | PASS |
+| 2 | 0.5706 | 0.5885 | −0.0179 | 0.7771 | 0.7825 | −0.0054 | PASS |
 
 **ViT**
 
@@ -182,22 +184,33 @@ mean = (0.7631, 0.5381, 0.5614),  std = (0.1366, 0.1543, 0.1692)
 |---:|---:|---:|---:|---:|---:|---:|---|
 | 0 | 0.5487 | 0.5425 | +0.0062 | 0.7761 | 0.7721 | +0.0040 | PASS |
 | 1 | 0.5731 | 0.5591 | +0.0140 | 0.7815 | 0.7781 | +0.0034 | PASS |
-| 2 | 0.5464 | 0.5650 | −0.0186 | 0.7741 | 0.7830 | −0.0089 | FAIL |
+| 2 | 0.5464 | 0.5650 | −0.0186 | 0.7741 | 0.7830 | −0.0089 | PASS |
 
-**平均而言是吻合的**：本文与参考的 macro-F1 均值分别为 MLP 0.458/0.449、CNN 0.575/0.576、ViT 0.556/0.556；accuracy 均值的差也都在 0.002 内。逐种子看，accuracy 9/9 通过、macro-F1 5/9 通过；四个超差行的差值同时有正有负（两个比参考高、两个比参考低），不是某个模型系统性地偏高。
+**平均而言是吻合的**：本文与参考的 macro-F1 均值分别为 MLP 0.458/0.449、CNN 0.575/0.576、ViT 0.556/0.556；accuracy 均值的差也都在 0.002 内。按勘误新容差，accuracy 9/9、macro-F1 9/9，合计 **9/9 行同时通过**；最大绝对差为 macro-F1 0.0226、accuracy 0.0089。按旧容差，macro-F1 仅 5/9 通过；曾超差的四行差值同时有正有负（两个比参考高、两个比参考低），不是某个模型系统性地偏高。
 
-### 3.2 超差行的原因、排除项与处理
+### 3.2 复现差异的来源、排除项与判定
 
 - **不是数据加载随机流**：`results/loader_equivalence.json` 记录了与真实 `num_workers=4` DataLoader 的逐字节 batch 哈希；512 张 2 个 epoch、1024 张且每 worker 2 个 batch 均完全一致。
 - **不是运行不稳定**：MLP seed 0 独立重跑（耗时 306.3 s）得到逐位相同的 `macro_f1=0.4728934850907555`、`accuracy=0.7501246882793018`；原并发运行与重跑的数值完全一致（`results/determinism_check.json`）。
 - **不是实现语义差异**：模型结构、参数量（670,983 / 646,807 / 543,879）、优化器、调度、增强、`label_smoothing`、`best epoch` 选择规则都与 2.3 一致；没有用测试集挑 epoch。
-- **最可能的解释**是运行环境差异（GPU 型号/cuDNN/PyTorch 数值库、CPU transform 与 Python 版本的极小差别）沿 40 个 epoch 放大后，改变了验证集最佳 epoch 附近少数小类样本的决策，而 macro-F1 对 `df`/`vasc` 等小类非常敏感。参考实现自己在同一 data 上 3 个种子的 macro-F1 标准差就有 0.018，而 ±0.015 的容差小于 1 个标准差；因此均值能对齐、逐种子不必能逐位复刻。**没有为了通过核对而改 seed、调学习率、挑 epoch 或改用测试集做模型选择。**
+- **数值路径差异已有助教对照**：勘误说明参考值为 GPU+AMP，CPU 为 fp32；同一实现从 GPU+AMP 换到 CPU 时，CNN 三个 seed 的 macro-F1 差为 −0.0133/+0.0010/−0.0181。AMP 与 fp32 的权重舍入不同，训练 40 epoch 后少数样本预测翻转即可造成这种量级差异。因此，数据包 README 中“CUDA 只影响速度、不影响结果”的旧说法不准确。本机与参考的 GPU/库版本也不同，因此把数值环境列为最可能来源，但不声称已定位到单个算子。旧容差 0.015 下四行 macro-F1 超差：MLP seed 0（+0.0226）、CNN seed 1（+0.0172）、CNN seed 2（−0.0179）、ViT seed 2（−0.0186）；按勘误新容差 0.03，这四行均改判通过。
+- **处理方式**：本版只更新容差判定，**没有重训、改 seed、调学习率、挑 epoch、替换 checkpoint 或改用测试集做模型选择**。按新口径 9/9 行同时满足两项容差，最大绝对差见 `results/reproduction_check.json`；旧容差下 5/9 的判定也保留在同一文件。
 
-补充诊断：保持同一份代码、同一种子，仅用 `CUDA_VISIBLE_DEVICES=-1` 切到 CPU 重跑 MLP seed 0，得到 macro-F1 **0.4609**、accuracy **0.7451**（相对参考 +0.0106 / −0.0045，两项均通过），耗时 224.0 s；结果保存在 `results/cpu_mlp_s0.json`。这支持“逐种子差异来自运行后端/数值环境”而非协议错误。主实验仍统一报告 GPU 结果，避免在同一张主表中混用两套后端；CPU 诊断只用于定位复现偏差，不是用来替换某一行的“挑数”。
+补充诊断：保持同一份代码、同一种子，仅用 `CUDA_VISIBLE_DEVICES=-1` 切到 CPU 重跑 MLP seed 0，得到 macro-F1 **0.4609**、accuracy **0.7451**（相对参考 +0.0106 / −0.0045，两项均通过），耗时 224.0 s；结果保存在 `results/cpu_mlp_s0.json`。这一 CPU/GPU 差异与勘误第 2 条的对照方向一致，支持“逐种子差异来自运行后端/数值环境”而非协议错误。主实验仍统一报告 GPU 结果，避免在同一张主表中混用两套后端；CPU 诊断只用于定位复现偏差，不是用来替换某一行的“挑数”。
 
-### 3.3 一个额外发现：参考代码的字段名
+### 3.3 逐类 F1 与逐类召回：字段名和指标的更正
 
-`assignment5-data/baselines.py` 第 214 行把 `f1_score(..., average=None)` 存进名为 `per_class_recall` 的字段；`baseline_scores.json` 的 `per_class_recall_mean` 与本文按 **F1** 重算的逐类平均更吻合（三个模型的平均绝对差约 0.013/0.004/0.018），而按真正的 recall 与它相差约 0.05。讲义正文要求“逐类召回率”，所以本报告的 `per_class_recall` 一律用混淆矩阵对角线/行和计算，同时另存 `per_class_f1`；引用参考 JSON 的“per-class recall”时应当知道它实际是 F1。
+2026-12-27 的助教勘误确认：`assignment5-data/baselines.py` 第 214 行把 `f1_score(..., average=None)` 存进名为 `per_class_recall` 的字段，因此 `baseline_scores.json` 的 `per_class_recall_mean` 和讲义 2.4 节原表中的数值实际是**逐类 F1**；原表应改称“逐类 F1”，数值本身不变。例如 MLP 的 `mel=0.318` 是 F1，不能当作召回率引用。参考实现真正的逐类召回率（3 个 seed 的均值）以勘误为准：
+
+| 参考实现 | `akiec` | `bcc` | `bkl` | `df` | `mel` | `nv` | `vasc` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MLP | 0.293 | 0.534 | 0.409 | 0.072 | 0.251 | 0.944 | 0.356 |
+| CNN | 0.460 | 0.641 | 0.462 | 0.203 | 0.490 | 0.910 | 0.770 |
+| ViT | 0.409 | 0.631 | 0.474 | 0.116 | 0.489 | 0.917 | 0.759 |
+
+*表 3.1：助教勘误给出的参考实现逐类召回率（3 seed 均值），按 `recall_score(..., average=None, labels=list(range(7)))` 计算，七类均值分别等于 balanced accuracy。它与讲义旧表的逐类 F1 不是同一指标。*
+
+本报告的 `per_class_recall` 仍一律用混淆矩阵对角线/行和计算，同时另存 `per_class_f1`；§4.2 表 4.2 是**本文复现**的逐类召回，数值与表 3.1 的参考值会有前述数值环境带来的小差异（例如 MLP 的 `mel` 召回本文为 0.277、参考为 0.251），不是把参考值抄进正文。逐类 F1 的本文复现值另见 `results/tables/per_class_f1.md`；两种指标不可混用。
 
 ---
 
@@ -220,7 +233,7 @@ mean = (0.7631, 0.5381, 0.5614),  std = (0.1366, 0.1543, 0.1692)
 - CNN 的 AUC (OvR) 最高（0.943），ViT 的 AUC (mel) 最高（0.891），ViT 的 ECE 最低（0.062）。也就是说，“排序能力最好”“mel 排序最好”“置信度校准最好”分别落在不同模型上，不能用一个 headline 数字代替全部指标。
 - ViT 的 accuracy 略高于 CNN（0.777 vs 0.776），但 balanced acc 更低（0.535 vs 0.559），macro-F1 更低（0.556 vs 0.575）；差别集中在 `vasc`（0.667 vs 0.759）、`akiec`（0.419 vs 0.475）和 `df`（0.159 vs 0.203）等小类。
 
-### 4.2 逐类召回与错误定位
+### 4.2 逐类召回（真正 recall）与错误定位
 
 | 模型 | akiec | bcc | bkl | df | mel | nv | vasc |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -228,7 +241,7 @@ mean = (0.7631, 0.5381, 0.5614),  std = (0.1366, 0.1543, 0.1692)
 | CNN | 0.475 ± 0.014 | 0.618 ± 0.018 | 0.467 ± 0.018 | 0.203 ± 0.074 | 0.475 ± 0.013 | 0.914 ± 0.005 | 0.759 ± 0.028 |
 | ViT | 0.419 ± 0.043 | 0.644 ± 0.020 | 0.461 ± 0.004 | 0.159 ± 0.054 | 0.471 ± 0.026 | 0.921 ± 0.004 | 0.667 ± 0.016 |
 
-*表 4.2：这是按混淆矩阵行和计算的真正 per-class recall；不是参考实现里误命名的 F1。*
+*表 4.2：这是本文复现的逐类召回率，按混淆矩阵行和/对角线计算；不是逐类 F1，也不是§3.3 表 3.1 的参考值。对应的逐类 F1 见 `results/tables/per_class_f1.md`。*
 
 ![逐类召回](figures/per_class_recall.png)
 
@@ -530,7 +543,7 @@ L_c^{raw} = ReLU( Σ_k α_k A_k )
 | # | 观察（数字） | 原因假设 | 验证方式与结果 |
 |---|---|---|---|
 | L1 | 真实 Windows DataLoader `num_workers=4` 约 50–57 s/epoch；pilot 5 epoch 用 282 s | 主要成本是每次新建迭代器时 4 个 Python/torch 子进程启动，不是 GPU 计算 | 用 `persistent_workers=True` 第二 epoch 降到 0.136 s，但 batch 哈希 `d028c5e6...` 变成 `04199869...`，拒绝；改 `ReferenceShuffleLoader` 后多 batch/多 epoch SHA-256 全部与真实 DataLoader 相同，1024 张真实比 93.54 s vs 重放 1.02 s |
-| L2 | 四个逐种子 macro-F1 超差：MLP s0 +0.0226、CNN s1 +0.0172、CNN s2 −0.0179、ViT s2 −0.0186；accuracy 9/9 通过 | 运行环境数值差异改变少数小类/最佳 epoch 附近的决策，而不是 loader 或实现语义 | 同代码同 seed 重跑 MLP s0 得到逐位相同 0.4729/0.7501；loader 哈希完全一致；三个模型均值与参考均值差 ≤0.010；保留原结果、不调参。推断仍需在参考硬件上重复验证 |
+| L2 | 按旧容差 0.015，四个逐种子 macro-F1 超差：MLP s0 +0.0226、CNN s1 +0.0172、CNN s2 −0.0179、ViT s2 −0.0186；accuracy 9/9 通过。按勘误新容差 0.03，macro-F1 与 accuracy 均 9/9 通过 | 运行环境数值路径差异（GPU+AMP 与 CPU fp32 等）改变少数小类/最佳 epoch 附近的决策，而不是 loader 或实现语义；勘误给出了 CPU/GPU 对照 | 同代码同 seed 重跑 MLP s0 得到逐位相同 0.4729/0.7501；loader 哈希完全一致；三个模型均值与参考均值差 ≤0.010；按新口径改判，不重训、不调参 |
 | L3 | Grad-CAM raw 范围 [−0.0048,0.0643]，ReLU 前 2.04% 负元素；ReLU 前后差 0；全零输入 raw 全负，ReLU 后全 0 | hook 若取错层（例如取全局池化后的向量）或 ReLU 顺序错，零输入不会得到全 0 的 7×7 图 | 显式比较 `ReLU(sum αA)` 逐元素、shape 7×7×192、自检 JSON/图，结果通过；仍无法由该自检证明模型语义正确，只能证明实现取到了正确层/公式 |
 | L4 | 仅边框 accuracy 0.6918、macro-F1 0.2579、AUC 0.8157，高于多数类 accuracy 0.669/macro-F1 0.115；仅中心 accuracy 0.7691、macro-F1 0.5187，接近完整图 0.7691/0.5482 | 存在有限的背景/采集伪影捷径；中心含主要判别信息 | 对三种输入用同 CNN seed 0 重训并比较全指标；边框 recall 在 df/vasc 为 0、AUC 仍高，提示“排序有信号但类别边界差”；需病灶 mask 才能区分病灶边缘与伪影 |
 | L5 | 零位置编码 ViT 仍得 macro-F1 0.5409/acc 0.7576（正常 0.5487/0.7761）；rollout 与正常 7×7 平均 Pearson 0.622、邻格自相关 0.384→0.230 | 若没有位置编码注意力图应变噪声，则该假设错；可能内容/卷积 patch 仍提供线索 | 用同一组 6 图同时画正常/零位置 rollout 并计算相关/自相关；图不是白噪声。单 seed，不能证明“位置编码无用”，只能否定强版本“必然噪声” |
@@ -549,7 +562,7 @@ L_c^{raw} = ReLU( Σ_k α_k A_k )
 
 ### 8.2 最可能出错的一步与发现方式
 
-最可能是**数据划分/评测口径**，其次才是模型代码。发现方式：先核对官方样本数、标签类型、类别计数与 `np.load` 形状；用 SHA-256 比较真实 DataLoader 与重放器的 batch；固定 seed 重跑逐位比较；检查推理 CSV 的 MD5、概率行和与 batch 不变性；检查温度是否只在 val 上拟合；对归因做 ReLU/零输入自检并逐图读取。报告中的四个超差 seed 没有被隐藏或改名，也没有用测试集挑 epoch。若要在提交前继续改进，我会先做患者分组重划分，再做 mask/删除实验，而不是继续调超参数。
+最可能是**数据划分/评测口径**，其次才是模型代码。发现方式：先核对官方样本数、标签类型、类别计数与 `np.load` 形状；用 SHA-256 比较真实 DataLoader 与重放器的 batch；固定 seed 重跑逐位比较；检查推理 CSV 的 MD5、概率行和与 batch 不变性；检查温度是否只在 val 上拟合；对归因做 ReLU/零输入自检并逐图读取。报告没有隐藏旧阈值下差异较大的四个 seed，而是保留原始结果并按勘误新容差改判。若要在提交前继续改进，我会先做患者分组重划分，再做 mask/删除实验，而不是继续调超参数。
 
 ### 8.3 若时间允许的两个补充实验
 
@@ -569,7 +582,8 @@ L_c^{raw} = ReLU( Σ_k α_k A_k )
 7. Geifman Y., El-Yaniv R. Selective Classification for Deep Neural Networks. *ICML* 2017, PMLR 70, 490–499.
 8. Dosovitskiy A., Beyer L., Kolesnikov A., et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. *ICLR* 2021. arXiv:2010.11929.
 9. 课程发布包 `assignment5-data/baselines.py`、`baseline_scores.json`、`README.md`（参考实现与参考分数；本报告用于 2.5 核对和 §3.3 的字段核对，未改动）。
-10. DeepSeek Harness 中的 DeepSeek AI 编程代理，与作者的会话（2026-12-29）。本报告 §附录 B 引用了该对话中的代码建议、报错检查与纠正过程。
+10. 课程助教. *Assignment 5 勘误与复现说明*. 2026-12-27（更正 §2.4 逐类指标命名、§2.5 复现容差及数据包 README 的 CUDA 说明）。
+11. DeepSeek Harness 中的 DeepSeek AI 编程代理，与作者的会话（2026-12-29；2026-12-30 按勘误复核）。本报告附录 B 引用了该对话中的代码建议、报错检查与纠正过程。
 
 ---
 
@@ -577,7 +591,7 @@ L_c^{raw} = ReLU( Σ_k α_k A_k )
 
 - 训练日志：`runs/<model>_s<seed>/log.csv`（列：`epoch, train_loss, val_acc, val_macro_f1, lr, seconds`）；每个模型/种子的 `best.pt` 与 `metrics.json` 均在 `runs/`，按作业要求不提交。
 - 全部预测：`preds/mlp_s0.csv`、`preds/cnn_s0.csv`、`preds/vit_s0.csv` 等 9 组，以及 `<name>_metrics.json`；至少要求的 `cnn_s0.csv`、`vit_s0.csv` 已包含。
-- 机器可读汇总：`results/main_summary.json`、`results/inference_checks.json`、`results/loader_equivalence.json`、`results/determinism_check.json`、`results/data_amount.json`、`results/widened_mlp.json`、`results/poszero_vit.json`、`results/mask_probes.json`、`results/attribution_summary.json`、`results/melanoma_binary.json`。
+- 机器可读汇总：`results/main_summary.json`、`results/reproduction_check.json`（新/旧容差逐行判定）、`results/inference_checks.json`、`results/loader_equivalence.json`、`results/determinism_check.json`、`results/data_amount.json`、`results/widened_mlp.json`、`results/poszero_vit.json`、`results/mask_probes.json`、`results/attribution_summary.json`、`results/melanoma_binary.json`。
 - 生成的表：`results/tables/`（`dataset.md`、`main_metrics.md`、`per_seed_metrics.md`、`reproduction_*.md`、`per_class_recall.md`、`per_class_f1.md`、`mel_confusion.md`、`resources.md`、`calibration.md`、`selective.md`、`melanoma_binary.md`、`triage_80pct.md`、`attribution.md`、`ablation_summary.md`、`data_amount.md`、`position_embedding.md`、`mask_probes.md`）。
 - 图：`figures/` 下 11 个主图/消融图，`figures/attribution/` 下 12 张 CNN/ViT 三联图、6 张 5 列逐格对照图及自检图，`figures/ablation/rollout_poszero.png`。
 - 复现命令：`python main.py --stage all`（训练 + 消融 + 推理 + 归因 + 表图）；`python main.py --stage infer`（仅推理、契约检查、校准/汇总，不训练）。数据文件不随提交；按课程要求把 `dermamnist_28.npz` 放在 `assignment5-data/` 或通过 `--data` 指定。
@@ -587,12 +601,12 @@ L_c^{raw} = ReLU( Σ_k α_k A_k )
 
 ## 附录 B：AI 使用声明
 
-**使用的工具。** DeepSeek Harness 中的 AI 编程代理（DeepSeek 模型；会话日期 2026-12-29；引用见 [10]），以及课程允许的 PyTorch、torchvision、scikit-learn、NumPy、Matplotlib 和 Python 标准库。AI 参与：阅读讲义/数据 README、搭建和调试 Python 代码、设计并运行训练/推理/归因/消融流程、生成表格/图、起草本报告文字；所有数值均来自本机命令实际输出，不是 AI 编造的“示例数”。
+**使用的工具。** DeepSeek Harness 中的 AI 编程代理（DeepSeek 模型；会话日期 2026-12-29，勘误复核 2026-12-30；引用见 [11]），以及课程允许的 PyTorch、torchvision、scikit-learn、NumPy、Matplotlib 和 Python 标准库。AI 参与：阅读讲义/数据 README、搭建和调试 Python 代码、设计并运行训练/推理/归因/消融流程、生成表格/图、起草本报告文字；所有数值均来自本机命令实际输出，不是 AI 编造的“示例数”。
 
 **AI 给出错误/误导性结果并经自身检查纠正的具体例子。**
 
 1. **注意力 rollout 公式**：从 PDF 直接抽取文本时，分数 `1/2` 在 `A_hat = 1/2 A_avg + 1/2 I` 中被抽取器错位；AI 初稿差点只加单位阵而漏掉 1/2。随后渲染第 8 页图像回查，确认是 `1/2` 与 `I` 的组合，并据此实现/检查 `Rollout = A_hat^(L)...A_hat^(1)`。
-2. **把“per-class recall”的字段名当作定义**：AI 初稿曾准备直接引用 `baseline_scores.json` 的 `per_class_recall_mean`；核对 `baselines.py` 第 214 行后发现该字段实际是 `f1_score`（F1，而非 recall）。本报告因此用混淆矩阵重算真正 recall，并另存 `per_class_f1`，同时在 §3.3 说明差异；若没有这一步，会把 MLP 的 `mel` 指标误读成 0.318 而实际 recall 只有 0.277。
+2. **把“per-class recall”的字段名当作定义**：AI 初稿曾准备直接引用 `baseline_scores.json` 的 `per_class_recall_mean`；核对 `baselines.py` 第 214 行后发现该字段实际是 `f1_score`（F1，而非 recall）。本报告因此用混淆矩阵重算真正 recall，并另存 `per_class_f1`。助教 2026-12-27 的勘误进一步确认该字段与讲义 2.4 节旧表都是逐类 F1，本版据此在 §3.3 补充“逐类 F1/逐类召回”的更正说明和参考召回值。
 3. **DataLoader 持久化 worker 改变随机流**：为绕过 Windows 进程启动开销，AI 曾建议 `persistent_workers=True`；测试显示 epoch 2 train batch 哈希变了（`d028c5e6...`→`04199869...`），说明增强顺序不一致。改用逐字节复现参考随机流的 `ReferenceShuffleLoader`，并保留与真实 DataLoader 的哈希证据。
 4. **温度缩放与推理批大小**：AI 初版把函数参数名写成 `fit_temperature`，遮蔽了同名函数，运行时抛 `TypeError: 'bool' object is not callable`；修复为 `fit_temp`，并明确只在验证集拟合 T、测试集固定使用。另一次检查发现 GPU 上不同 batch 维度的概率有约 2.8e-4 的差异（不满足 <1e-6），改为固定 64 张微批，重新验证 CSVs 在 64/256 下 MD5 相同。
 

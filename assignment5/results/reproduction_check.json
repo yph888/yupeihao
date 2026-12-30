@@ -1,0 +1,127 @@
+{
+  "source": "Assignment 5 勘误与复现说明（2026-12-27）",
+  "criteria": {
+    "abs_delta_macro_f1_max": 0.03,
+    "abs_delta_accuracy_max": 0.015
+  },
+  "passed": 9,
+  "total": 9,
+  "max_abs_delta_macro_f1": 0.02259348509075554,
+  "max_abs_delta_accuracy": 0.008935162094763083,
+  "legacy_criteria": {
+    "abs_delta_macro_f1_max": 0.015,
+    "abs_delta_accuracy_max": 0.015
+  },
+  "legacy_passed": 5,
+  "note": "按勘误仅改判，未重训或改动模型输出。",
+  "rows": [
+    {
+      "model": "mlp",
+      "seed": 0,
+      "macro_f1_ours": 0.4728934850907555,
+      "macro_f1_reference": 0.4503,
+      "delta_macro_f1": 0.02259348509075554,
+      "accuracy_ours": 0.7501246882793018,
+      "accuracy_reference": 0.7496,
+      "delta_accuracy": 0.0005246882793017438,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": false
+    },
+    {
+      "model": "mlp",
+      "seed": 1,
+      "macro_f1_ours": 0.4462713009944283,
+      "macro_f1_reference": 0.4344,
+      "delta_macro_f1": 0.011871300994428291,
+      "accuracy_ours": 0.7436408977556109,
+      "accuracy_reference": 0.7436,
+      "delta_accuracy": 4.089775561089137e-05,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": true
+    },
+    {
+      "model": "mlp",
+      "seed": 2,
+      "macro_f1_ours": 0.4555478438182484,
+      "macro_f1_reference": 0.4615,
+      "delta_macro_f1": -0.0059521561817516,
+      "accuracy_ours": 0.7516209476309227,
+      "accuracy_reference": 0.7476,
+      "delta_accuracy": 0.004020947630922644,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": true
+    },
+    {
+      "model": "cnn",
+      "seed": 0,
+      "macro_f1_ours": 0.5481520040900781,
+      "macro_f1_reference": 0.5497,
+      "delta_macro_f1": -0.0015479959099218288,
+      "accuracy_ours": 0.7690773067331671,
+      "accuracy_reference": 0.7656,
+      "delta_accuracy": 0.0034773067331671514,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": true
+    },
+    {
+      "model": "cnn",
+      "seed": 1,
+      "macro_f1_ours": 0.6062685672604516,
+      "macro_f1_reference": 0.5891,
+      "delta_macro_f1": 0.017168567260451684,
+      "accuracy_ours": 0.7815461346633417,
+      "accuracy_reference": 0.7781,
+      "delta_accuracy": 0.003446134663341649,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": false
+    },
+    {
+      "model": "cnn",
+      "seed": 2,
+      "macro_f1_ours": 0.5706180356565647,
+      "macro_f1_reference": 0.5885,
+      "delta_macro_f1": -0.017881964343435364,
+      "accuracy_ours": 0.7770573566084789,
+      "accuracy_reference": 0.7825,
+      "delta_accuracy": -0.005442643391521118,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": false
+    },
+    {
+      "model": "vit",
+      "seed": 0,
+      "macro_f1_ours": 0.5486644949436407,
+      "macro_f1_reference": 0.5425,
+      "delta_macro_f1": 0.006164494943640686,
+      "accuracy_ours": 0.7760598503740649,
+      "accuracy_reference": 0.7721,
+      "delta_accuracy": 0.003959850374064877,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": true
+    },
+    {
+      "model": "vit",
+      "seed": 1,
+      "macro_f1_ours": 0.5731435954334059,
+      "macro_f1_reference": 0.5591,
+      "delta_macro_f1": 0.014043595433405831,
+      "accuracy_ours": 0.7815461346633417,
+      "accuracy_reference": 0.7781,
+      "delta_accuracy": 0.003446134663341649,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": true
+    },
+    {
+      "model": "vit",
+      "seed": 2,
+      "macro_f1_ours": 0.5464381014851829,
+      "macro_f1_reference": 0.565,
+      "delta_macro_f1": -0.018561898514817043,
+      "accuracy_ours": 0.774064837905237,
+      "accuracy_reference": 0.783,
+      "delta_accuracy": -0.008935162094763083,
+      "passes_corrected_tolerance": true,
+      "passes_legacy_tolerance": false
+    }
+  ]
+}
